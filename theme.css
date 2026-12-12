@@ -3161,6 +3161,7 @@ body.theme-setting-enableBuiltInAlternativeCheckboxes {
 /* #endregion */
 /* #region   Pull action */
 .pull-action.mod-activated {
+  background: none;
   background-color: var(--interactive-accent);
   color: var(--text-on-accent);
 }
@@ -3174,6 +3175,9 @@ body.theme-setting-enableBuiltInAlternativeCheckboxes {
   padding: 0.5em 1em;
   text-align: center;
   border-radius: var(--radius-l);
+  background: none;
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
 }
 .pull-action {
   position: absolute;
