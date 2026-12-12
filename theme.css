@@ -2955,27 +2955,32 @@ body.theme-setting-enableBuiltInAlternativeCheckboxes {
   /* I'm pretty sure this isn't used on mobile */
   --divider-width: 0;
   --metadata-divider-width: 0;
-}
-.is-phone .metadata-container {
-  --metadata-divider-width: 0;
+
+  .metadata-container {
+    --metadata-divider-width: 0;
+  }
 }
 
 /* Mobile workspace */
-.is-mobile .workspace > .mod-root {
-  padding: var(--safe-area-inset-top) var(--safe-area-inset-right) 0 var(--safe-area-inset-left);
-  background: transparent;
+.is-mobile {
+  .workspace > .mod-root {
+    padding: var(--safe-area-inset-top) var(--safe-area-inset-right) 0 var(--safe-area-inset-left);
+    background: transparent;
+  }
+
+  .workspace-split.mod-root .workspace-tabs.mod-top {
+    padding: 0;
+  }
+  .view-actions {
+    padding: 0;
+  }
+  .view-header-title-container {
+    height: auto;
+    padding-inline-start: 0;
+  }
 }
 
-.is-mobile .workspace-split.mod-root .workspace-tabs.mod-top {
-  padding: 0;
-}
-.is-mobile .view-actions {
-  padding: 0;
-}
-.is-mobile .view-header-title-container {
-  height: auto;
-  padding-inline-start: 0;
-}
+
 .is-phone .workspace .mod-root .workspace-tabs .workspace-tab-container {
   background: transparent;
   border-radius: 0;
@@ -2998,20 +3003,23 @@ body.theme-setting-enableBuiltInAlternativeCheckboxes {
   flex-wrap: wrap;
   background: transparent;
 }
-.is-phone .view-header-title-container {
-  background-color: var(--background-primary);
-  border-top-left-radius: calc(
-    var(--tab-radius) * min(var(--theme-setting-mobileHorizontalPadding), 0.5) /
-      0.5
-  );
-  border-top-right-radius: calc(
-    var(--tab-radius) * min(var(--theme-setting-mobileHorizontalPadding), 0.5) /
-      0.5
-  );
-  order: 1;
-  width: 100%;
-  flex-shrink: 0;
-  padding: 0.5em;
+.is-phone {
+  .view-header-title-container {
+    background-color: var(--background-primary);
+    border-top-left-radius: calc(
+      var(--tab-radius) * min(var(--theme-setting-mobileHorizontalPadding), 0.5) /
+        0.5
+    );
+    border-top-right-radius: calc(
+      var(--tab-radius) * min(var(--theme-setting-mobileHorizontalPadding), 0.5) /
+        0.5
+    );
+    order: 1;
+    width: calc(100% - 2 * var(--theme-spacing-mobileHorizontalSpacing));
+    flex-shrink: 0;
+    padding: 0.5em;
+    margin: 0 var(--theme-spacing-mobileHorizontalSpacing);
+  }
 }
 .is-phone .workspace-split.mod-root .view-content {
   border-top-left-radius: 0;
@@ -3514,9 +3522,29 @@ body.is-phone.theme-setting-mobileCardsUI .modal.mod-sidebar-layout {
   --view-bottom-fade-mask: none;
 }
 
-.is-mobile.is-floating-nav.is-phone .view-header,
-.is-mobile.is-floating-nav.is-phone .sidebar-toggle-button.mod-left {
-  margin: 0.5rem 0 0 0;
+.is-mobile.is-floating-nav.is-phone {
+  .view-header {
+    margin-top: 0;
+    top: 0;
+    bottom: auto;
+  }
+  .view-header .view-actions,
+  .sidebar-toggle-button.mod-left {
+    position: fixed;
+    margin: 0;
+    bottom: 0;
+    top: auto;
+    margin-bottom: calc(var(--navbar-bottom-offset) - var(--keyboard-height) - 2px);
+  }
+  .view-header .view-actions {
+    right: 0;
+    left: auto;
+  }
+  .sidebar-toggle-button.mod-left {
+    left: 0;
+    right: auto;
+  }
+
 }
 
 .is-phone {
@@ -3539,6 +3567,7 @@ body.is-phone.theme-setting-mobileCardsUI .modal.mod-sidebar-layout {
 }
 .is-phone .view-header .view-actions {
   border-radius: var(--radius-m) 0 0 var(--radius-m);
+  overflow: hidden;
 }
 
 .mobile-toolbar-options-list-container {
@@ -4438,7 +4467,7 @@ body.mod-macos.is-frameless.is-hidden-frameless {
   }
   &.is-phone {
     .sidebar-toggle-button.mod-left {
-      top: 0;
+      top: auto;
       left: 0;
     }
   }
